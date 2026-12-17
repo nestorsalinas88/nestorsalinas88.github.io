@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Timeline from '../components/Timeline.astro';
+import Services from '../components/Services.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import Highlights from '../components/Highlights.astro';
+import { skills } from '../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured);
+const more = projects.filter((p) => !p.data.featured);
+---
+
+<Base>
+  <Hero />
+  <Highlights />
+
+  <Section id="about" eyebrow="About" title="From writing code to leading product." class="bg-slate-50 dark:bg-ink-900/40">
+    <div class="grid gap-12 md:grid-cols-[1.3fr_1fr]">
+      <div class="space-y-4 text-lg leading-relaxed" data-reveal>
+        <p>
+          I started as a software developer, moved into solutions and sales engineering at Chargify, and today I lead product management at{' '}
+          <strong class="text-slate-900 dark:text-white">Maxio</strong>, the subscription billing and revenue platform formed by Chargify and SaaSOptics.
+        </p>
+        <p>
+          That path means I can sit with engineers on an API design, walk a CFO through revenue recognition, and turn what customers tell me into a roadmap a team can ship.
+          I also helped bring two companies together: when Chargify and SaaSOptics merged to form Maxio, I worked on combining two products, two roadmaps, and two customer bases into one platform.
+        </p>
+        <p>
+          AI is part of how I work every day. I use Claude, Codex, Cursor, Copilot, and OpenRouter to prototype, analyze, and ship faster, I help bring AI-powered features into Maxio's product, and I use the same tools to automate real workflows for consulting clients.
+        </p>
+        <p>
+          Before tech I spent seven years in hospitality and property management: training teams, running operations, and taking care of people. Through{' '}
+          <strong class="text-slate-900 dark:text-white">nestorek LLC</strong> I still help San Antonio small businesses and nonprofits get the most out of technology.
+        </p>
+      </div>
+      <div class="space-y-6" data-reveal>
+        {
+          skills.map((g) => (
+            <div>
+              <h3 class="mb-3 text-sm font-semibold tracking-wide text-slate-500 uppercase">{g.group}</h3>
+              <ul class="flex flex-wrap gap-2">
+                {g.items.map((s) => (
+                  <li class="chip">{s}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Section>
+
+  <Section id="work" eyebrow="Selected work" title="Products, clients, and community." intro="Product leadership in B2B SaaS, plus hands-on consulting and volunteer work through nestorek LLC.">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {featured.map((p) => <ProjectCard project={p} />)}
+    </div>
+    {
+      more.length > 0 && (
+        <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {more.map((p) => <ProjectCard project={p} />)}
+        </div>
+      )
+    }
+  </Section>
+
+  <Section id="experience" eyebrow="Experience" title="Career timeline" class="bg-slate-50 dark:bg-ink-900/40">
+    <div class="grid gap-12 lg:grid-cols-[1fr_2fr]">
+      <div data-reveal>
+        <p class="leading-relaxed">Developer → Solutions Engineer → Product Manager → Product leader. Filter by track, or grab the full resume.</p>
+        <a href="/resume/" class="btn-ghost mt-6">View full resume <Icon name="arrow" class="size-4" /></a>
+      </div>
+      <Timeline />
+    </div>
+  </Section>
+
+  <Section id="consulting" eyebrow="nestorek LLC" title="Technology & AI help for small businesses & nonprofits." intro="Practical, bilingual consulting from someone who builds enterprise SaaS with the latest AI tools, and who has also run a busy restaurant floor.">
+    <Services />
+    <a href="/consulting/" class="btn-primary mt-10">How engagements work <Icon name="arrow" class="size-4" /></a>
+  </Section>
+
+  <Section id="contact" class="bg-slate-50 dark:bg-ink-900/40">
+    <ContactForm />
+  </Section>
+</Base>

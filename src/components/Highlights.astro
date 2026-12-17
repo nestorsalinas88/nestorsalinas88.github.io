@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { highlights } from '../data/site';
+---
+
+<section aria-label="Highlights" class="border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-ink-950">
+  <div class="container-x grid gap-8 py-12 md:grid-cols-3">
+    {
+      highlights.map((h) => (
+        <div class="flex gap-4" data-reveal>
+          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-100 text-accent-700 dark:bg-accent-700/30 dark:text-accent-300">
+            <Icon name={h.icon as 'spark'} />
+          </span>
+          <div>
+            <h2 class="text-base font-semibold">{h.title}</h2>
+            <p class="mt-1 text-sm leading-relaxed">{h.body}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

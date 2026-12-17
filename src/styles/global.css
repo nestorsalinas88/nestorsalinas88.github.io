@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter var', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-accent-50: oklch(0.97 0.02 180);
+  --color-accent-100: oklch(0.93 0.05 180);
+  --color-accent-300: oklch(0.82 0.11 180);
+  --color-accent-400: oklch(0.74 0.13 180);
+  --color-accent-500: oklch(0.65 0.13 182);
+  --color-accent-600: oklch(0.55 0.11 184);
+  --color-accent-700: oklch(0.47 0.09 185);
+  --color-ink-950: oklch(0.16 0.02 255);
+  --color-ink-900: oklch(0.21 0.025 255);
+  --color-ink-800: oklch(0.28 0.03 255);
+}
+
+/* Cross-document view transitions: smooth page changes with zero JS. */
+@view-transition {
+  navigation: auto;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-white text-slate-700 antialiased dark:bg-ink-950 dark:text-slate-300;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight text-slate-900 dark:text-white;
+  }
+  ::selection {
+    @apply bg-accent-300 text-ink-950;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-500;
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility eyebrow {
+  @apply text-sm font-semibold tracking-widest text-accent-600 uppercase dark:text-accent-400;
+}
+
+@utility btn {
+  @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition;
+}
+
+@utility btn-primary {
+  @apply btn bg-ink-900 text-white hover:bg-ink-800 dark:bg-accent-400 dark:text-ink-950 dark:hover:bg-accent-300;
+}
+
+@utility btn-ghost {
+  @apply btn border border-slate-300 text-slate-900 hover:border-slate-900 dark:border-slate-700 dark:text-white dark:hover:border-slate-300;
+}
+
+@utility card {
+  @apply rounded-2xl border border-slate-200 bg-white/70 p-6 shadow-sm transition dark:border-slate-800 dark:bg-ink-900/60;
+}
+
+@utility chip {
+  @apply inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300;
+}
+
+@layer components {
+  .prose-case h2 {
+    @apply mt-10 mb-3 text-xl font-semibold;
+  }
+  .prose-case p {
+    @apply mb-4 leading-relaxed;
+  }
+  .prose-case ul {
+    @apply mb-4 list-disc space-y-2 pl-5;
+  }
+}
+
+/* Scroll reveal (enhanced by a tiny script in Base.astro; content stays visible without JS). */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}

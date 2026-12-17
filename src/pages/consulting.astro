@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Services from '../components/Services.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+
+const clientWork = (await getCollection('projects'))
+  .filter((p) => p.data.category !== 'Product')
+  .sort((a, b) => a.data.order - b.data.order);
+
+const steps = [
+  { n: '01', title: 'Free intro call', body: "30 minutes to understand your business, what's slowing you down, and whether I'm the right fit." },
+  { n: '02', title: 'Clear proposal', body: 'A short written plan with scope, timeline, and a fixed price, so there are no surprises.' },
+  { n: '03', title: 'Build & hand off', body: 'I set things up, document them in plain language, and train your team so you are not dependent on me.' },
+  { n: '04', title: 'Ongoing support', body: 'Optional monthly support for updates, questions, and new projects as you grow.' },
+];
+---
+
+<Base title="Consulting" description={`${site.company.name}: ${site.company.tagline} IT setup, websites, automation, and SaaS product advisory in San Antonio, TX.`}>
+  <section class="border-b border-slate-200 dark:border-slate-800">
+    <div class="container-x py-20 md:py-28">
+      <p class="eyebrow">{site.company.name}</p>
+      <h1 class="mt-4 max-w-3xl text-4xl font-bold sm:text-5xl">Technology that works as hard as you do.</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed">
+        {site.company.tagline} Founded by {site.name}, a product leader with years of SaaS experience, serving San Antonio businesses and nonprofits in English and Spanish.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={site.bookingUrl || '#contact'} class="btn-primary" target={site.bookingUrl ? '_blank' : undefined} rel={site.bookingUrl ? 'noopener' : undefined}>Book a free intro call</a>
+        <a href="#clients" class="btn-ghost">See client work</a>
+      </div>
+    </div>
+  </section>
+
+  <Section eyebrow="Services" title="What I can help with">
+    <Services />
+  </Section>
+
+  <Section eyebrow="Process" title="How engagements work" class="bg-slate-50 dark:bg-ink-900/40">
+    <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        steps.map((s) => (
+          <li class="card" data-reveal>
+            <span class="text-sm font-bold text-accent-600 dark:text-accent-400">{s.n}</span>
+            <h3 class="mt-2 font-semibold">{s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section id="clients" eyebrow="Clients & community" title="Who I've worked with">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {clientWork.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </Section>
+
+  <Section id="contact" class="bg-slate-50 dark:bg-ink-900/40">
+    <ContactForm />
+  </Section>
+</Base>

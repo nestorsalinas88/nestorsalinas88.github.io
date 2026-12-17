@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, client, category, summary, stack } = project.data;
+const tone = {
+  Product: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+  Consulting: 'bg-accent-100 text-accent-700 dark:bg-accent-700/30 dark:text-accent-300',
+  Volunteer: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+}[category];
+---
+
+<a href={`/work/${project.id}/`} class="card group flex h-full flex-col hover:-translate-y-1 hover:border-slate-300 hover:shadow-md dark:hover:border-slate-700" data-reveal>
+  <div class="mb-4 flex items-center justify-between gap-3">
+    <span class="text-sm font-semibold text-slate-900 dark:text-white">{client}</span>
+    <span class={`rounded-full px-2.5 py-0.5 text-xs font-medium ${tone}`}>{category}</span>
+  </div>
+  <h3 class="text-lg font-semibold">{title}</h3>
+  <p class="mt-2 flex-1 text-sm leading-relaxed">{summary}</p>
+  <ul class="mt-5 flex flex-wrap gap-2">
+    {stack.slice(0, 3).map((s) => <li class="chip">{s}</li>)}
+  </ul>
+  <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-accent-700 dark:text-accent-400">
+    Read case study <Icon name="arrow" class="size-4 transition group-hover:translate-x-1" />
+  </span>
+</a>

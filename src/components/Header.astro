@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const links = [
+  { href: '/#work', label: 'Work' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/consulting/', label: 'Consulting' },
+  { href: '/resume/', label: 'Resume' },
+  { href: '/#contact', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur dark:border-slate-800/70 dark:bg-ink-950/80">
+  <nav class="container-x flex h-16 items-center justify-between" aria-label="Main">
+    <a href="/" class="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
+      <span class="grid size-8 place-items-center rounded-lg bg-ink-900 text-sm text-white dark:bg-accent-400 dark:text-ink-950">NS</span>
+      <span class="hidden sm:inline">{site.name}</span>
+    </a>
+
+    <div class="flex items-center gap-1">
+      <ul class="hidden items-center gap-1 md:flex">
+        {
+          links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class:list={[
+                  'rounded-full px-3 py-2 text-sm font-medium transition hover:text-slate-900 dark:hover:text-white',
+                  path === l.href ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-400',
+                ]}
+                aria-current={path === l.href ? 'page' : undefined}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <button id="theme-toggle" type="button" class="rounded-full p-2 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white" aria-label="Toggle dark mode">
+        <span class="dark:hidden"><Icon name="moon" /></span>
+        <span class="hidden dark:inline"><Icon name="sun" /></span>
+      </button>
+
+      <details class="relative md:hidden">
+        <summary class="list-none rounded-full p-2 text-slate-700 dark:text-slate-300 [&::-webkit-details-marker]:hidden" aria-label="Open menu">
+          <Icon name="menu" />
+        </summary>
+        <ul class="absolute right-0 mt-2 w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-lg dark:border-slate-800 dark:bg-ink-900">
+          {
+            links.map((l) => (
+              <li>
+                <a href={l.href} class="block rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800">
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+    </div>
+  </nav>
+</header>
+
+<script>
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  });
+  // Close the mobile menu after choosing a link.
+  document.querySelectorAll('header details a').forEach((a) =>
+    a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
+  );
+</script>

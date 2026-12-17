@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import headshot from '../assets/headshot.jpg';
+import { site } from '../data/site';
+
+const stats = [
+  { value: '8+', label: 'years building SaaS' },
+  { value: '5+', label: 'years in product management' },
+  { value: 'Dev → PM', label: 'engineer turned product leader' },
+];
+---
+
+<section class="relative overflow-hidden">
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_80%_-10%,var(--color-accent-100),transparent)] dark:bg-[radial-gradient(60rem_30rem_at_80%_-10%,color-mix(in_oklch,var(--color-accent-700)_35%,transparent),transparent)]"></div>
+  <div class="container-x grid items-center gap-12 py-14 md:grid-cols-[1.4fr_1fr] md:py-28">
+    <div>
+      <p class="eyebrow mb-4 inline-flex items-center gap-2">
+        <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-accent-400 opacity-75"></span><span class="relative inline-flex size-2 rounded-full bg-accent-500"></span></span>
+        {site.availability}
+      </p>
+      <h1 class="text-4xl font-bold sm:text-5xl lg:text-6xl">
+        Hi, I'm Nestor.<br />
+        <span class="bg-gradient-to-r from-accent-600 to-sky-600 bg-clip-text text-transparent dark:from-accent-300 dark:to-sky-400">{site.headline}.</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed">{site.tagline}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/resume/" class="btn-primary">For employers: view resume <Icon name="arrow" class="size-4" /></a>
+        <a href="/consulting/" class="btn-ghost">Work with nestorek</a>
+      </div>
+      <dl class="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-slate-200 pt-6 dark:border-slate-800">
+        {
+          stats.map((s) => (
+            <div>
+              <dt class="sr-only">{s.label}</dt>
+              <dd class="text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">{s.value}</dd>
+              <dd class="mt-1 text-xs text-slate-500 sm:text-sm">{s.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="relative order-first mx-auto w-40 sm:w-56 md:order-none md:w-72">
+      <div class="absolute -inset-3 rotate-3 rounded-[2rem] bg-gradient-to-br from-accent-300 to-sky-300 opacity-60 dark:from-accent-700 dark:to-sky-800"></div>
+      <Image src={headshot} alt="Portrait of Nestor Salinas" width={300} height={352} loading="eager" fetchpriority="high" class="relative rounded-[1.75rem] object-cover shadow-xl" />
+    </div>
+  </div>
+</section>
