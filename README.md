@@ -1,6 +1,6 @@
 # Nestor Salinas — portfolio & nestorek LLC
 
-Static site built with [Astro](https://astro.build) + Tailwind CSS. Deployed to GitHub Pages; domain registered at Namecheap.
+Static site built with [Astro](https://astro.build) + Tailwind CSS. Hosted on Vercel at www.nestorek.com; domain registered at Namecheap.
 
 ## Develop
 
@@ -40,22 +40,15 @@ The copy marked `confirmed: false` in `src/content/projects/` is a draft. Please
 - [ ] **Availability line** (`site.availability`): kept neutral because your LinkedIn "Open to work" is recruiters-only.
 - [ ] Optional: Web3Forms key (`site.web3formsKey`) so the contact form sends without opening the visitor's email app, a booking link (`site.bookingUrl`), and a resume PDF (`public/` + `site.resumePdf`).
 
-## Deploy (GitHub Pages + Namecheap domain)
+## Deploy (Vercel + nestorek.com)
 
-1. **GitHub** → repo **Settings → Pages → Source: GitHub Actions**. Every push to `master` runs `.github/workflows/deploy.yml`.
-2. Set your domain:
-   - `src/data/site.ts` → `SITE_URL = 'https://yourdomain.com'`
-   - `public/robots.txt` → update the Sitemap URL
-   - create `public/CNAME` containing just `yourdomain.com`
-3. **Namecheap → Domain List → Manage → Advanced DNS**. Remove the default parking records, then add:
+The Vercel project is `nestorek-portfolio` in the Nestorek team. Every push to `master` publishes the site, and every other branch gets its own preview link.
 
-   | Type | Host | Value |
-   |---|---|---|
-   | A | @ | 185.199.108.153 |
-   | A | @ | 185.199.109.153 |
-   | A | @ | 185.199.110.153 |
-   | A | @ | 185.199.111.153 |
-   | CNAME | www | nestorsalinas88.github.io. |
+The domain's DNS is managed at Namecheap (**Domain List → Manage → Advanced DNS → Host Records**). The main address is `www.nestorek.com`; plain `nestorek.com` redirects to it. The website uses two records, also listed in Vercel under **Project → Settings → Domains**:
 
-4. Back in **Settings → Pages**, enter the custom domain, wait for the DNS check, then tick **Enforce HTTPS**.
-5. Verify: `dig +short yourdomain.com` returns the four GitHub IPs.
+| Type | Host | Value |
+|---|---|---|
+| A | @ | 216.198.79.1 |
+| CNAME | www | ddb4d28241b8abce.vercel-dns-017.com. |
+
+**Do not touch the mail records.** Email for nestorek.com runs on Namecheap Private Email: the MX records (`mx1`/`mx2.privateemail.com`) and the SPF TXT record must stay as they are. For the same reason, do not switch the domain to Vercel's nameservers without copying those records first.

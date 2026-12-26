@@ -1,8 +1,7 @@
 // Central site settings. Edit these values to update the whole site.
 
-// Change this to your custom domain once DNS is set up (e.g. 'https://nestorek.com'),
-// and put the bare domain in public/CNAME.
-export const SITE_URL = 'https://nestorsalinas88.github.io';
+// The public address of the site. Used for canonical links, the sitemap, and share images.
+export const SITE_URL = 'https://www.nestorek.com';
 
 export const site = {
   name: 'Nestor Salinas',
