@@ -17,7 +17,8 @@ npm run preview  # serve the built site
 
 | What | File |
 |---|---|
-| Name, headline, email, social links, booking link, form key | `src/data/site.ts` |
+| Name, headline, email, social links, booking link | `src/data/site.ts` |
+| Contact form recipient and sender | `api/contact.js` |
 | Skills, education, consulting services | `src/data/site.ts` |
 | Jobs (one file per role) | `src/content/experience/*.md` |
 | Case studies (one file per project) | `src/content/projects/*.md` |
@@ -38,7 +39,18 @@ The copy marked `confirmed: false` in `src/content/projects/` is a draft. Please
 - [ ] **Role highlights** in `src/content/experience/*.md` (drafted from your titles; LinkedIn has no descriptions).
 - [ ] **Claims to double-check**: bilingual English/Spanish, "reply within two business days", fixed-price proposals on `/consulting`.
 - [ ] **Availability line** (`site.availability`): kept neutral because your LinkedIn "Open to work" is recruiters-only.
-- [ ] Optional: Web3Forms key (`site.web3formsKey`) so the contact form sends without opening the visitor's email app, a booking link (`site.bookingUrl`), and a resume PDF (`public/` + `site.resumePdf`).
+- [ ] Optional: a booking link (`site.bookingUrl`), and a resume PDF (`public/` + `site.resumePdf`).
+
+## Contact form (Private Email)
+
+The form posts to `api/contact.js`, a Vercel function that sends each message through Namecheap Private Email. It needs two environment variables in the Vercel project (redeploy after adding them):
+
+| Variable | Value |
+|---|---|
+| `SMTP_USER` | Full address of the sending mailbox, ideally one used only for the form |
+| `SMTP_PASS` | An app password for that mailbox (Private Email: **Settings → Security Center → App passwords**) |
+
+Third-party apps must also be enabled for the mailbox in its Private Email settings. Until this is set up, visitors see an error with a link to email directly. `npm run dev` does not run the function; use a Vercel preview deployment to test it.
 
 ## Deploy (Vercel + nestorek.com)
 
