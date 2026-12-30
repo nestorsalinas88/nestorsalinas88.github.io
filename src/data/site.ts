@@ -22,8 +22,6 @@ export const site = {
   },
   // Optional: a Cal.com / Calendly link for consulting intro calls. Leave empty to hide.
   bookingUrl: '',
-  // Optional: a Web3Forms access key (free at web3forms.com). Leave empty to fall back to a mailto form.
-  web3formsKey: '',
   resumePdf: '', // e.g. '/Nestor-Salinas-Resume.pdf' once added to /public
   social: {
     linkedin: 'https://www.linkedin.com/in/nestor-salinas/',
